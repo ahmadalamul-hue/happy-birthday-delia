@@ -775,6 +775,10 @@ document.addEventListener("visibilitychange", function(){
   if (document.hidden) bgm.pause();
   else if (soundOn) { var pr = bgm.play(); if (pr && pr.catch) pr.catch(function(){}); }
 });
+/* coba nyala sejak awal; browser HP biasanya menahan sampai sentuhan pertama */
+startBgm();
+document.addEventListener("pointerdown", function(){ startBgm(); }, { once: true });
+document.addEventListener("keydown", function(){ startBgm(); }, { once: true });
 $("#soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
   this.setAttribute("aria-pressed", String(soundOn));
